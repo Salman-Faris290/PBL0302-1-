@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="main-card">
+      <h2 class="page-title"><i class="bi bi-plus-circle me-2"></i>Tambah Mobil Baru</h2>
+
+      <form method="POST" action="{{ url_for('create_save') }}">
+        <div class="mb-3">
+          <label class="form-label">Nama Mobil <span style="color:#e94560;">*</span></label>
+          <input type="text" name="carname" class="form-control"
+                 placeholder="contoh: Red Supercar" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Brand <span style="color:#e94560;">*</span></label>
+          <input type="text" name="carbrand" class="form-control"
+                 placeholder="contoh: Ferrari" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Model <span style="color:#e94560;">*</span></label>
+          <input type="text" name="carmodel" class="form-control"
+                 placeholder="contoh: SF90" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Harga (juta) <span style="color:#e94560;">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text" style="background:#0f3460;border-color:rgba(233,69,96,.4);color:#aaa;">Rp</span>
+            <input type="number" name="carprice" class="form-control"
+                   placeholder="contoh: 500" min="0" required>
+            <span class="input-group-text" style="background:#0f3460;border-color:rgba(233,69,96,.4);color:#aaa;">jt</span>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-accent px-4">
+            <i class="bi bi-save me-1"></i>Simpan
+          </button>
+          <a href="{{ url_for('read') }}" class="btn" style="background:#16213e;border:1px solid rgba(233,69,96,.4);color:#eee;">
+            <i class="bi bi-x-lg me-1"></i>Batal
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

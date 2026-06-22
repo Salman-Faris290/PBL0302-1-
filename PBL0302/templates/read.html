@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="main-card">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h2 class="page-title mb-0"><i class="bi bi-table me-2"></i>Data Mobil</h2>
+    <a href="{{ url_for('create') }}" class="btn btn-accent">
+      <i class="bi bi-plus-lg me-1"></i>Tambah Mobil
+    </a>
+  </div>
+
+  <!-- Search -->
+  <form method="GET" action="{{ url_for('read') }}" class="mb-3">
+    <div class="input-group">
+      <span class="input-group-text" style="background:#0f3460;border-color:rgba(233,69,96,.4);color:#aaa;">
+        <i class="bi bi-search"></i>
+      </span>
+      <input type="text" name="q" class="form-control" placeholder="Cari nama, brand, atau model..."
+             value="{{ search }}">
+      <button type="submit" class="btn btn-accent">Cari</button>
+      {% if search %}
+      <a href="{{ url_for('read') }}" class="btn" style="background:#333;color:#eee;">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+  {% if search %}
+  <p class="text-muted small mb-2">Hasil pencarian: <strong style="color:#e94560;">{{ search }}</strong></p>
+  {% endif %}
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th style="width:50px">#</th>
+          <th>Nama Mobil</th>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Harga (jt)</th>
+          <th class="text-center" style="width:160px">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for car in rows %}
+        <tr>
+          <td><span class="badge" style="background:rgba(233,69,96,.2);color:#e94560;">{{ car.id }}</span></td>
+          <td><strong>{{ car.carname }}</strong></td>
+          <td><span class="badge badge-brand">{{ car.carbrand }}</span></td>
+          <td>{{ car.carmodel }}</td>
+          <td>
+            <span style="color:#4ecdc4;font-weight:600;">
+              Rp {{ "{:,.0f}".format(car.carprice|float) if car.carprice|float else car.carprice }}
+            </span>
+          </td>
+          <td class="text-center">
+            <!-- Detail -->
+            <a href="{{ url_for('detail', car_id=car.id) }}"
+               class="btn btn-sm me-1"
+               style="background:rgba(78,205,196,.15);color:#4ecdc4;border:1px solid #4ecdc4;"
+               title="Detail">
+              <i class="bi bi-eye"></i>
+            </a>
+            <!-- Edit -->
+            <a href="{{ url_for('update', car_id=car.id) }}"
+               class="btn btn-sm me-1"
+               style="background:rgba(247,183,49,.15);color:#f7b731;border:1px solid #f7b731;"
+               title="Edit">
+              <i class="bi bi-pencil"></i>
+            </a>
+            <!-- Delete -->
+            <form method="POST" action="{{ url_for('delete', car_id=car.id) }}"
+                  style="display:inline;"
+                  onsubmit="return confirm('Yakin hapus data {{ car.carname }}?')">
+              <button type="submit" class="btn btn-sm"
+                      style="background:rgba(233,69,96,.15);color:#e94560;border:1px solid #e94560;"
+                      title="Hapus">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="text-center py-5 text-muted">
+            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+            {% if search %}Tidak ada hasil untuk "{{ search }}"{% else %}Belum ada data mobil{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-muted small mt-2">
+    Total: <strong style="color:#e94560;">{{ rows | list | length }}</strong> data
+  </div>
+</div>
+{% endblock %}
